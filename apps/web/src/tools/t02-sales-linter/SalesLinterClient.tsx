@@ -407,10 +407,10 @@ export function SalesLinterClient() {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-sm font-semibold text-ink">
-                Step 2 · Confirm column mapping ({fileName})
+                Confirm column mapping ({fileName})
               </h2>
               <p className="text-xs text-ink-secondary">
-                Detected header on row <span className="font-mono-data">{headerRowIndex + 1}</span> ·{' '}
+                Detected header on row <span className="font-mono-data">{headerRowIndex + 1}</span>,{' '}
                 <span className="font-mono-data">{dataRows.length}</span> data rows. Ambiguous dates
                 default to Indian DD/MM/YYYY.
               </p>
@@ -469,32 +469,32 @@ export function SalesLinterClient() {
 
       {lintResult && (
         <section className="space-y-4">
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
-            <div className="rounded-xl border border-rule bg-surface p-3">
+          <div className="grid grid-cols-2 divide-x divide-y divide-rule overflow-hidden rounded-lg border border-rule-strong bg-surface sm:grid-cols-3 lg:grid-cols-6 lg:divide-y-0">
+            <div className="p-3.5">
               <div className="text-[11px] text-ink-secondary">Rows / Invoices</div>
               <div className="mt-1 font-mono-data text-lg font-semibold">
                 {lintResult.summary.totalRows} / {lintResult.summary.uniqueInvoices}
               </div>
             </div>
-            <div className="rounded-xl border border-rule bg-surface p-3">
+            <div className="p-3.5">
               <div className="text-[11px] text-vermilion">Errors</div>
               <div className="mt-1 font-mono-data text-lg font-semibold text-vermilion">
                 {lintResult.summary.errorCount}
               </div>
             </div>
-            <div className="rounded-xl border border-rule bg-surface p-3">
+            <div className="p-3.5">
               <div className="text-[11px] text-warn">Warnings</div>
               <div className="mt-1 font-mono-data text-lg font-semibold text-warn">
                 {lintResult.summary.warningCount}
               </div>
             </div>
-            <div className="rounded-xl border border-rule bg-surface p-3">
+            <div className="p-3.5">
               <div className="text-[11px] text-ink-secondary">Taxable Total</div>
               <div className="mt-1 font-mono-data text-sm font-semibold">
                 {formatInr(lintResult.summary.totalTaxablePaisa)}
               </div>
             </div>
-            <div className="rounded-xl border border-rule bg-surface p-3">
+            <div className="p-3.5">
               <div className="text-[11px] text-ink-secondary">Total GST</div>
               <div className="mt-1 font-mono-data text-sm font-semibold">
                 {formatInr(
@@ -505,7 +505,7 @@ export function SalesLinterClient() {
                 )}
               </div>
             </div>
-            <div className="rounded-xl border border-rule bg-surface p-3">
+            <div className="p-3.5">
               <div className="text-[11px] text-ink-secondary">Invoice Value</div>
               <div className="mt-1 font-mono-data text-sm font-semibold">
                 {formatInr(lintResult.summary.totalInvoiceValuePaisa)}
@@ -572,7 +572,7 @@ export function SalesLinterClient() {
           ) : (
             <div className="overflow-x-auto rounded-xl border border-rule bg-surface">
               <table className="w-full min-w-[780px] border-collapse text-left text-xs">
-                <thead className="border-b border-rule bg-sunk/70 text-[11px] uppercase tracking-wider text-ink-secondary">
+                <thead className="border-b border-rule bg-paper-deep/70 text-xs font-medium text-ink-secondary">
                   <tr>
                     <th className="px-3 py-2.5">Rule</th>
                     <th className="px-3 py-2.5">Severity</th>

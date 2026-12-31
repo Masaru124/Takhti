@@ -62,17 +62,17 @@ export function MsmedInterestClient() {
         <label className="space-y-1 text-xs"><span className="font-medium text-ink-secondary">Buyer / Invoice #</span><div className="flex gap-1.5"><input type="text" value={buyer} onChange={(e) => setBuyer(e.target.value)} className="w-1/2 rounded-lg border border-rule bg-paper px-2 py-1.5 text-xs" /><input type="text" value={invoiceNo} onChange={(e) => setInvoiceNo(e.target.value)} className="w-1/2 rounded-lg border border-rule bg-paper px-2 py-1.5 font-mono-data text-xs" /></div></label>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-xl border border-rule bg-surface p-3.5"><div className="text-[11px] text-ink-secondary">Statutory Rate (3× RBI)</div><div className="mt-1 font-mono-data text-lg font-semibold">{(calc.annualRateBps / 100).toFixed(2)}% p.a.</div></div>
-        <div className="rounded-xl border border-rule bg-surface p-3.5"><div className="text-[11px] text-ink-secondary">Due / Overdue Days</div><div className="mt-1 font-mono-data text-sm font-semibold">{calc.dueDate} ({calc.overdueDays}d)</div></div>
-        <div className="rounded-xl border border-rule bg-surface p-3.5"><div className="text-[11px] text-vermilion">Sec 16 Interest</div><div className="mt-1 font-mono-data text-lg font-semibold text-vermilion">{formatInr(calc.totalInterestPaisa)}</div></div>
-        <div className="rounded-xl border border-rule bg-surface p-3.5"><div className="text-[11px] text-ink-secondary">Total Payable</div><div className="mt-1 font-mono-data text-lg font-semibold">{formatInr(calc.totalPayablePaisa)}</div></div>
+      <div className="grid grid-cols-2 divide-x divide-y divide-rule overflow-hidden rounded-lg border border-rule-strong bg-surface sm:grid-cols-4 sm:divide-y-0">
+        <div className="p-3.5"><div className="text-[11px] text-ink-secondary">Statutory Rate (3× RBI)</div><div className="mt-1 font-mono-data text-lg font-semibold">{(calc.annualRateBps / 100).toFixed(2)}% p.a.</div></div>
+        <div className="p-3.5"><div className="text-[11px] text-ink-secondary">Due / Overdue Days</div><div className="mt-1 font-mono-data text-sm font-semibold">{calc.dueDate} ({calc.overdueDays}d)</div></div>
+        <div className="p-3.5"><div className="text-[11px] text-vermilion">Sec 16 Interest</div><div className="mt-1 font-mono-data text-lg font-semibold text-vermilion">{formatInr(calc.totalInterestPaisa)}</div></div>
+        <div className="p-3.5"><div className="text-[11px] text-ink-secondary">Total Payable</div><div className="mt-1 font-mono-data text-lg font-semibold">{formatInr(calc.totalPayablePaisa)}</div></div>
       </div>
 
       {calc.schedule.length > 0 && (
         <section className="space-y-2">
           <div className="flex items-center justify-between">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-secondary">Monthly Compounding Schedule</h2>
+            <h2 className="text-xs font-medium text-ink-secondary">Monthly compounding schedule</h2>
             <button
               type="button"
               onClick={() =>
@@ -89,13 +89,13 @@ export function MsmedInterestClient() {
           </div>
           <div className="overflow-x-auto rounded-xl border border-rule bg-surface">
             <table className="w-full border-collapse text-left text-xs">
-              <thead className="border-b border-rule bg-sunk/70 text-[11px] uppercase text-ink-secondary">
+              <thead className="border-b border-rule bg-paper-deep/70 text-xs font-medium text-ink-secondary">
                 <tr><th className="px-3 py-2">Period</th><th className="px-3 py-2">Days</th><th className="px-3 py-2 text-right">Opening ₹</th><th className="px-3 py-2 text-right">Interest ₹</th><th className="px-3 py-2 text-right">Closing ₹</th></tr>
               </thead>
               <tbody className="divide-y divide-rule/70">
                 {calc.schedule.map((s) => (
                   <tr key={s.periodStart}>
-                    <td className="px-3 py-2 font-mono-data">{s.periodStart} → {s.periodEnd}</td>
+                    <td className="px-3 py-2 font-mono-data">{s.periodStart} to {s.periodEnd}</td>
                     <td className="px-3 py-2 font-mono-data">{s.days}</td>
                     <td className="px-3 py-2 text-right font-mono-data">{formatInr(s.openingPaisa)}</td>
                     <td className="px-3 py-2 text-right font-mono-data text-vermilion">{formatInr(s.interestPaisa)}</td>

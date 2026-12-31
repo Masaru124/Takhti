@@ -176,9 +176,9 @@ def main() -> int:
             print("\n[Hub]")
             page.goto(f"{base_url}/", wait_until="networkidle")
             page.wait_for_timeout(1200)
-            check("All 12 Tools Live" in page.inner_text("main"), "Hub shows All 12 Tools Live")
-            check("0 uploads · Offline ready" in page.inner_text("header"), "Service Worker active")
-            check(page.get_by_role("link", name="Open tool").count() == 12, "All 12 tool cards are clickable live links")
+            check("Pre-flight checks" in page.inner_text("main"), "Hub shows tool index")
+            check("Offline ready" in page.inner_text("header"), "Service Worker active")
+            check(page.locator("#tool-index a[href^='/tools/']").count() == 12, "All 12 tool links are clickable")
             if args.screenshots:
                 page.screenshot(path=str(args.screenshots / "hub_all11.png"), full_page=True)
             collect_csp()

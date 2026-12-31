@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { Download, ExternalLink, Sparkles, AlertTriangle, CheckCircle2 } from 'lucide-react';
+import { Download, ExternalLink, AlertTriangle, CheckCircle2 } from 'lucide-react';
 import {
   SALES_COLUMN_SPECS,
   autoMapColumns,
@@ -295,7 +295,7 @@ export function BatchPdfPackClient() {
           </div>
           <div className="overflow-x-auto rounded-xl border border-rule bg-surface">
             <table className="w-full border-collapse text-left text-xs">
-              <thead className="border-b border-rule bg-sunk/70 text-[11px] uppercase text-ink-secondary">
+              <thead className="border-b border-rule bg-paper-deep/70 text-xs font-medium text-ink-secondary">
                 <tr>
                   <th className="px-3 py-2">Invoice #</th>
                   <th className="px-3 py-2">Customer</th>
@@ -331,7 +331,7 @@ export function BatchPdfPackClient() {
       {!items && (
         <div className="flex justify-center">
           <button type="button" onClick={() => setItems(rowsToItems(SAMPLE_DISPATCH))} className="inline-flex items-center gap-1.5 rounded-lg border border-rule bg-surface px-3.5 py-2 text-xs hover:border-brass">
-            <Sparkles className="h-3.5 w-3.5 text-brass" /> Try sample batch
+            Try sample batch
           </button>
         </div>
       )}

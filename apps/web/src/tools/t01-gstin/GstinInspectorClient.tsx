@@ -7,7 +7,6 @@ import {
   XCircle,
   ExternalLink,
   Download,
-  Sparkles,
   Trash2,
 } from 'lucide-react';
 import { computeGstinChecksum, inspectGstinBatch } from '@takhti/core';
@@ -116,7 +115,7 @@ export function GstinInspectorClient() {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="space-y-2 rounded-xl border border-rule bg-surface p-4">
           <div className="flex items-center justify-between">
-            <label htmlFor="gstin-input" className="text-xs font-semibold uppercase tracking-wider text-ink-secondary">
+            <label htmlFor="gstin-input" className="text-xs font-medium text-ink-secondary">
               Paste GSTINs (newline, comma, or semicolon separated)
             </label>
             <div className="flex items-center gap-2">
@@ -128,7 +127,6 @@ export function GstinInspectorClient() {
                 }}
                 className="inline-flex items-center gap-1 rounded border border-rule bg-paper px-2 py-1 text-[11px] font-medium text-ink hover:border-brass"
               >
-                <Sparkles className="h-3 w-3 text-brass" />
                 Load sample
               </button>
               {text && (
@@ -174,24 +172,24 @@ export function GstinInspectorClient() {
 
       {result && (
         <div className="space-y-4">
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="rounded-xl border border-rule bg-surface p-3.5">
+          <div className="grid grid-cols-2 divide-x divide-y divide-rule overflow-hidden rounded-lg border border-rule-strong bg-surface sm:grid-cols-4 sm:divide-y-0">
+            <div className="p-3.5">
               <div className="text-[11px] text-ink-secondary">Total Inspected</div>
               <div className="mt-1 font-mono-data text-xl font-semibold">{result.summary.total}</div>
             </div>
-            <div className="rounded-xl border border-rule bg-surface p-3.5">
+            <div className="p-3.5">
               <div className="text-[11px] text-ok">Valid Structure &amp; Checksum</div>
               <div className="mt-1 font-mono-data text-xl font-semibold text-ok">
                 {result.summary.valid}
               </div>
             </div>
-            <div className="rounded-xl border border-rule bg-surface p-3.5">
+            <div className="p-3.5">
               <div className="text-[11px] text-vermilion">Errors</div>
               <div className="mt-1 font-mono-data text-xl font-semibold text-vermilion">
                 {result.summary.invalid}
               </div>
             </div>
-            <div className="rounded-xl border border-rule bg-surface p-3.5">
+            <div className="p-3.5">
               <div className="text-[11px] text-warn">Duplicate Entries</div>
               <div className="mt-1 font-mono-data text-xl font-semibold text-warn">
                 {result.summary.duplicates}
@@ -248,7 +246,7 @@ export function GstinInspectorClient() {
 
           <div className="overflow-x-auto rounded-xl border border-rule bg-surface">
             <table className="w-full min-w-[780px] border-collapse text-left text-xs">
-              <thead className="border-b border-rule bg-sunk/70 text-[11px] uppercase tracking-wider text-ink-secondary">
+              <thead className="border-b border-rule bg-paper-deep/70 text-xs font-medium text-ink-secondary">
                 <tr>
                   <th className="px-3 py-2.5">#</th>
                   <th className="px-3 py-2.5">GSTIN</th>

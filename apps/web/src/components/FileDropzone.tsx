@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { Upload, FileSpreadsheet, Sparkles } from 'lucide-react';
+import { Upload, FileSpreadsheet } from 'lucide-react';
 
 interface FileDropzoneProps {
   accept: string;
@@ -40,8 +40,8 @@ export function FileDropzone({
         setDragging(false);
         handleFiles(e.dataTransfer.files);
       }}
-      className={`rounded-xl border-2 border-dashed p-6 text-center transition ${
-        dragging ? 'border-brass bg-sunk/60' : 'border-rule bg-surface'
+      className={`rounded-xl border border-dashed p-6 text-center transition-colors sm:p-8 ${
+        dragging ? 'border-brass bg-paper-deep' : 'border-rule-strong bg-surface'
       }`}
     >
       <input
@@ -54,11 +54,11 @@ export function FileDropzone({
           e.target.value = '';
         }}
       />
-      <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-sunk text-ink-secondary">
-        {dragging ? <FileSpreadsheet className="h-5 w-5 text-brass" /> : <Upload className="h-5 w-5" />}
+      <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-lg bg-slate-deep text-brass">
+        {dragging ? <FileSpreadsheet className="h-4.5 w-4.5" /> : <Upload className="h-4.5 w-4.5" />}
       </div>
       <p className="mt-3 text-sm font-medium text-ink">
-        {busy ? 'Reading file locally...' : 'Drop your file here, or choose from device'}
+        {busy ? 'Reading file locally...' : 'Drop a file here, or select one from your device'}
       </p>
       <p className="mt-1 text-xs text-ink-muted">{hint}</p>
       <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
@@ -66,7 +66,7 @@ export function FileDropzone({
           type="button"
           disabled={busy}
           onClick={() => inputRef.current?.click()}
-          className="rounded-lg bg-ink px-4 py-2 text-xs font-medium text-paper transition hover:opacity-90 disabled:opacity-50"
+          className="rounded-md bg-slate-deep px-4 py-2 text-xs font-medium text-slate-ink transition-opacity hover:opacity-90 disabled:opacity-50"
         >
           Choose file
         </button>
@@ -75,9 +75,8 @@ export function FileDropzone({
             type="button"
             disabled={busy}
             onClick={onSample}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-rule bg-paper px-3.5 py-2 text-xs font-medium text-ink transition hover:border-brass disabled:opacity-50"
+            className="rounded-md border border-rule-strong bg-paper px-3.5 py-2 text-xs font-medium text-ink transition-colors hover:border-ink hover:bg-surface disabled:opacity-50"
           >
-            <Sparkles className="h-3.5 w-3.5 text-brass" />
             {sampleLabel}
           </button>
         )}

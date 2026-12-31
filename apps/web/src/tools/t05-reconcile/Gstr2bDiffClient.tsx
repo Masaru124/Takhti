@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Download, AlertTriangle, CheckCircle2, XCircle, Sparkles } from 'lucide-react';
+import { Download, AlertTriangle, CheckCircle2, XCircle } from 'lucide-react';
 import {
   PURCHASE_COLUMN_SPECS,
   autoMapColumns,
@@ -280,7 +280,7 @@ export function Gstr2bDiffClient() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-ink-secondary">
+          <div className="flex items-center justify-between text-xs font-medium text-ink-secondary">
             <span>1. Purchase Register (Books)</span>
             {booksLabel && <span className="font-mono-data text-[11px] text-ok">{booksLabel} ({booksDocs?.length})</span>}
           </div>
@@ -295,7 +295,7 @@ export function Gstr2bDiffClient() {
         </div>
 
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-ink-secondary">
+          <div className="flex items-center justify-between text-xs font-medium text-ink-secondary">
             <span>2. GSTR-2B JSON or IMS Sheet</span>
             {portalLabel && <span className="font-mono-data text-[11px] text-ok">{portalLabel} ({portalDocs?.length})</span>}
           </div>
@@ -323,7 +323,6 @@ export function Gstr2bDiffClient() {
             onClick={loadSample}
             className="inline-flex items-center gap-1.5 rounded-lg border border-rule bg-surface px-4 py-2 text-xs font-medium text-ink hover:border-brass"
           >
-            <Sparkles className="h-3.5 w-3.5 text-brass" />
             Run demo reconciliation (Books ↔ GSTR-2B JSON)
           </button>
         </div>
@@ -331,44 +330,44 @@ export function Gstr2bDiffClient() {
 
       {result && (
         <section className="space-y-4">
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-            <div className="rounded-xl border border-rule bg-surface p-3">
+          <div className="grid grid-cols-2 divide-x divide-y divide-rule overflow-hidden rounded-lg border border-rule-strong bg-surface sm:grid-cols-4 lg:grid-cols-7 lg:divide-y-0">
+            <div className="p-3.5">
               <div className="text-[11px] text-ok">Matched</div>
               <div className="mt-1 font-mono-data text-lg font-semibold text-ok">
                 {result.summary.bucketCounts.MATCHED + result.summary.bucketCounts.MATCHED_TOLERANCE}
               </div>
             </div>
-            <div className="rounded-xl border border-rule bg-surface p-3">
+            <div className="p-3.5">
               <div className="text-[11px] text-vermilion">Value Δ</div>
               <div className="mt-1 font-mono-data text-lg font-semibold text-vermilion">
                 {result.summary.bucketCounts.VALUE_MISMATCH}
               </div>
             </div>
-            <div className="rounded-xl border border-rule bg-surface p-3">
+            <div className="p-3.5">
               <div className="text-[11px] text-vermilion">Tax Head</div>
               <div className="mt-1 font-mono-data text-lg font-semibold text-vermilion">
                 {result.summary.bucketCounts.TAX_HEAD_MISMATCH}
               </div>
             </div>
-            <div className="rounded-xl border border-rule bg-surface p-3">
+            <div className="p-3.5">
               <div className="text-[11px] text-warn">Missing Books</div>
               <div className="mt-1 font-mono-data text-lg font-semibold text-warn">
                 {result.summary.bucketCounts.MISSING_IN_BOOKS}
               </div>
             </div>
-            <div className="rounded-xl border border-rule bg-surface p-3">
+            <div className="p-3.5">
               <div className="text-[11px] text-warn">Missing Portal</div>
               <div className="mt-1 font-mono-data text-lg font-semibold text-warn">
                 {result.summary.bucketCounts.MISSING_IN_PORTAL}
               </div>
             </div>
-            <div className="rounded-xl border border-rule bg-surface p-3">
+            <div className="p-3.5">
               <div className="text-[11px] text-info">Duplicates</div>
               <div className="mt-1 font-mono-data text-lg font-semibold text-info">
                 {result.summary.bucketCounts.AMBIGUOUS_OR_DUPLICATE}
               </div>
             </div>
-            <div className="rounded-xl border border-rule bg-surface p-3">
+            <div className="p-3.5">
               <div className="text-[11px] text-ink-secondary">Net Tax Δ</div>
               <div className="mt-1 font-mono-data text-sm font-semibold">
                 {formatInr(result.summary.taxDeltaPaisa)}
@@ -466,7 +465,7 @@ export function Gstr2bDiffClient() {
               }`}
             >
               <div className="font-semibold text-ink">
-                Prior-Month Pending Rollover ({priorSnapshot?.snapshotPeriod} → {snapshotPeriod})
+                Prior-month pending rollover ({priorSnapshot?.snapshotPeriod} to {snapshotPeriod})
               </div>
               {rollover.findings.length === 0 ? (
                 <div className="text-ink-secondary">No rollover alerts for this period.</div>
@@ -513,7 +512,7 @@ export function Gstr2bDiffClient() {
 
           <div className="overflow-x-auto rounded-xl border border-rule bg-surface">
             <table className="w-full min-w-[900px] border-collapse text-left text-xs">
-              <thead className="border-b border-rule bg-sunk/70 text-[11px] uppercase tracking-wider text-ink-secondary">
+              <thead className="border-b border-rule bg-paper-deep/70 text-xs font-medium text-ink-secondary">
                 <tr>
                   <th className="px-3 py-2.5">Bucket</th>
                   <th className="px-3 py-2.5">Supplier</th>

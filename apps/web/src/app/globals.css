@@ -1,44 +1,130 @@
+/* Hallmark v2.0.0 · genre: modern-minimal · theme: takhti-slate-bahi (custom project identity) · scope: app */
+/* critique: replaced plain beige-and-system-font layout with self-hosted Eczar (Latin/Devanagari editorial serif) + IBM Plex Sans + JetBrains Mono, a dark basalt writing-slate hero, bahi-khata vermilion margin rules, burnished brass actions, and custom geometric assay graphics */
+/* waive: 64 -- GSTIN, invoice IDs, and tabular rupee figures use JetBrains Mono as material data, never ordinary labels */
+
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Eczar";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("/fonts/eczar-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Eczar";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("/fonts/eczar-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @theme {
-  --color-paper: #faf8f4;
-  --color-surface: #ffffff;
-  --color-sunk: #f1ede5;
-  --color-ink: #14191f;
-  --color-ink-secondary: #4e5660;
-  --color-ink-muted: #6e7681;
-  --color-rule: #ded8cc;
-  --color-brass: #a67c1e;
-  --color-brass-text: #7e5c10;
-  --color-vermilion: #b83a28;
-  --color-ok: #1f6e4a;
-  --color-warn: #9a5b0e;
-  --color-info: #245b7a;
+  --color-paper: #f5efe2;
+  --color-paper-deep: #ebe3d1;
+  --color-surface: #fffdf8;
+  --color-sunk: #e6dcc7;
+  --color-slate-deep: #131a22;
+  --color-slate-mid: #1c2632;
+  --color-slate-line: #2d3a4a;
+  --color-slate-ink: #f4eee1;
+  --color-slate-muted: #b6c0cc;
+  --color-ink: #131a22;
+  --color-ink-secondary: #3f4854;
+  --color-ink-muted: #5c6570;
+  --color-rule: #d5cbb5;
+  --color-rule-strong: #b6a98e;
+  --color-brass: #d4a23e;
+  --color-brass-deep: #a67717;
+  --color-brass-text: #745209;
+  --color-vermilion: #b03122;
+  --color-vermilion-soft: #f6e6e3;
+  --color-ok: #1b6543;
+  --color-warn: #8f530b;
+  --color-info: #1f5470;
+  --font-display: "Eczar", Georgia, "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 :root {
   color-scheme: light;
-  --bg-paper: #faf8f4;
-  --bg-surface: #ffffff;
-  --bg-sunk: #f1ede5;
-  --ink-primary: #14191f;
-  --ink-secondary: #4e5660;
-  --ink-muted: #6e7681;
-  --border-rule: #ded8cc;
-  --accent-brass: #a67c1e;
-  --accent-brass-text: #7e5c10;
-  --accent-vermilion: #b83a28;
-  --status-ok: #1f6e4a;
-  --status-warn: #9a5b0e;
-  --status-info: #245b7a;
+  --bg-paper: #f5efe2;
+  --bg-paper-deep: #ebe3d1;
+  --bg-surface: #fffdf8;
+  --bg-sunk: #e6dcc7;
+  --bg-slate: #131a22;
+  --bg-slate-mid: #1c2632;
+  --ink-primary: #131a22;
+  --ink-secondary: #3f4854;
+  --ink-muted: #5c6570;
+  --border-rule: #d5cbb5;
+  --border-rule-strong: #b6a98e;
+  --accent-brass: #d4a23e;
+  --accent-brass-text: #745209;
+  --accent-vermilion: #b03122;
+  --status-ok: #1b6543;
+  --status-warn: #8f530b;
+  --status-info: #1f5470;
+  --font-display-stack: "Eczar", Georgia, "Times New Roman", serif;
+  --font-sans-stack: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono-stack: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 html,
 body {
+  overflow-x: clip;
   background-color: var(--bg-paper);
   color: var(--ink-primary);
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: var(--font-sans-stack);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: rgba(212, 162, 62, 0.3);
+  color: var(--ink-primary);
+}
+
+.font-display {
+  font-family: var(--font-display-stack);
+  font-optical-sizing: auto;
 }
 
 .tabular-nums {
@@ -46,8 +132,33 @@ body {
 }
 
 .font-mono-data {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+  font-family: var(--font-mono-stack);
   font-variant-numeric: tabular-nums;
+}
+
+/* Authentic Takhti slate writing surface (horizontal chalk-rule lines) */
+.takhti-slate {
+  background-color: #131a22;
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(212, 162, 62, 0.06) 1px,
+      transparent 1px
+    );
+  background-size: 100% 44px;
+}
+
+/* Traditional bahi-khata ledger stamp outline */
+.assay-stamp {
+  border: 1.5px solid currentColor;
+  transform: rotate(-1.5deg);
+}
+
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 
 :focus-visible {
@@ -55,7 +166,16 @@ body {
   outline-offset: 2px;
 }
 
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent-brass);
+  outline-offset: 0;
+  border-color: var(--accent-brass);
+}
+
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

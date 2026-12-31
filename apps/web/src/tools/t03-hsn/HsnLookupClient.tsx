@@ -49,7 +49,7 @@ export function HsnLookupClient() {
             kind: kind === 'S' ? 'SAC' : 'HSN',
           })),
         );
-        setSourceLabel(`${data.count.toLocaleString('en-IN')} codes · ${data.source} · snapshot ${data.snapshot}`);
+        setSourceLabel(`${data.count.toLocaleString('en-IN')} codes, ${data.source}, snapshot ${data.snapshot}`);
       })
       .catch((e: unknown) => {
         if (!active) return;
@@ -197,13 +197,13 @@ export function HsnLookupClient() {
         <span className="font-mono-data">
           {loading
             ? 'Loading...'
-            : `${filtered.length.toLocaleString('en-IN')} match(es) · Page ${page + 1}/${pageCount}`}
+            : `${filtered.length.toLocaleString('en-IN')} match(es), page ${page + 1} of ${pageCount}`}
         </span>
       </div>
 
       <div className="overflow-x-auto rounded-xl border border-rule bg-surface">
         <table className="w-full border-collapse text-left text-xs">
-          <thead className="border-b border-rule bg-sunk/70 text-[11px] uppercase tracking-wider text-ink-secondary">
+          <thead className="border-b border-rule bg-paper-deep/70 text-xs font-medium text-ink-secondary">
             <tr>
               <th className="w-28 px-3 py-2.5">Code</th>
               <th className="w-20 px-3 py-2.5">Type</th>

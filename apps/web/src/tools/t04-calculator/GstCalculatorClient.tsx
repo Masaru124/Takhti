@@ -220,7 +220,7 @@ export function GstCalculatorClient() {
 
       <div className="overflow-x-auto rounded-xl border border-rule bg-surface">
         <table className="w-full min-w-[780px] border-collapse text-left text-xs">
-          <thead className="border-b border-rule bg-sunk/70 text-[11px] uppercase tracking-wider text-ink-secondary">
+          <thead className="border-b border-rule bg-paper-deep/70 text-xs font-medium text-ink-secondary">
             <tr>
               <th className="px-3 py-2.5">Description</th>
               <th className="w-20 px-2 py-2.5">Qty</th>

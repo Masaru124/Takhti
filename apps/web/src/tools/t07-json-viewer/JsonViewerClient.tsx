@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Download, Sparkles } from 'lucide-react';
+import { Download } from 'lucide-react';
 import { formatInr, parseRupeesToPaisa } from '@takhti/core';
 import { FileDropzone } from '@/components/FileDropzone';
 import { exportSafeCsv, exportSafeXlsx } from '@/lib/spreadsheet';
@@ -82,7 +82,7 @@ function flattenGstJson(root: Record<string, unknown>): {
     return {
       kind: 'GSTR-2B',
       rows,
-      meta: `GSTIN: ${String(root.gstin ?? '—')} · Period: ${String(root.rtnprd ?? '—')}`,
+      meta: `GSTIN: ${String(root.gstin ?? '—')}, Period: ${String(root.rtnprd ?? '—')}`,
     };
   }
 
@@ -172,7 +172,7 @@ function flattenGstJson(root: Record<string, unknown>): {
     return {
       kind: 'GSTR-1',
       rows,
-      meta: `GSTIN: ${String(root.gstin ?? '—')} · Period: ${String(root.fp ?? '—')}`,
+      meta: `GSTIN: ${String(root.gstin ?? '—')}, Period: ${String(root.fp ?? '—')}`,
     };
   }
 
@@ -203,7 +203,7 @@ function flattenGstJson(root: Record<string, unknown>): {
   return {
     kind: rows.length > 0 ? 'GSTR-3B' : 'JSON',
     rows,
-    meta: `GSTIN: ${String(root.gstin ?? '—')} · Period: ${String(root.ret_period ?? root.fp ?? '—')}`,
+    meta: `GSTIN: ${String(root.gstin ?? '—')}, Period: ${String(root.ret_period ?? root.fp ?? '—')}`,
   };
 }
 
@@ -272,7 +272,7 @@ export function JsonViewerClient() {
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rule bg-surface p-4">
             <div className="text-xs">
               <div className="font-semibold text-ink">
-                Detected {parsed.kind} · {parsed.rows.length} rows
+                Detected {parsed.kind}, {parsed.rows.length} rows
               </div>
               <div className="font-mono-data text-[11px] text-ink-secondary">{parsed.meta}</div>
             </div>
@@ -294,16 +294,16 @@ export function JsonViewerClient() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="rounded-xl border border-rule bg-surface p-3"><div className="text-[11px] text-ink-secondary">Taxable Sum</div><div className="mt-1 font-mono-data text-sm font-semibold">{formatInr(totals.tx)}</div></div>
-            <div className="rounded-xl border border-rule bg-surface p-3"><div className="text-[11px] text-ink-secondary">IGST Sum</div><div className="mt-1 font-mono-data text-sm font-semibold">{formatInr(totals.ig)}</div></div>
-            <div className="rounded-xl border border-rule bg-surface p-3"><div className="text-[11px] text-ink-secondary">CGST + SGST Sum</div><div className="mt-1 font-mono-data text-sm font-semibold">{formatInr(totals.cg + totals.sg)}</div></div>
-            <div className="rounded-xl border border-rule bg-surface p-3"><div className="text-[11px] text-ink-secondary">Invoice Value Sum</div><div className="mt-1 font-mono-data text-sm font-semibold">{formatInr(totals.val)}</div></div>
+          <div className="grid grid-cols-2 divide-x divide-y divide-rule overflow-hidden rounded-lg border border-rule-strong bg-surface sm:grid-cols-4 sm:divide-y-0">
+            <div className="p-3.5"><div className="text-[11px] text-ink-secondary">Taxable Sum</div><div className="mt-1 font-mono-data text-sm font-semibold">{formatInr(totals.tx)}</div></div>
+            <div className="p-3.5"><div className="text-[11px] text-ink-secondary">IGST Sum</div><div className="mt-1 font-mono-data text-sm font-semibold">{formatInr(totals.ig)}</div></div>
+            <div className="p-3.5"><div className="text-[11px] text-ink-secondary">CGST + SGST Sum</div><div className="mt-1 font-mono-data text-sm font-semibold">{formatInr(totals.cg + totals.sg)}</div></div>
+            <div className="p-3.5"><div className="text-[11px] text-ink-secondary">Invoice Value Sum</div><div className="mt-1 font-mono-data text-sm font-semibold">{formatInr(totals.val)}</div></div>
           </div>
 
           <div className="overflow-x-auto rounded-xl border border-rule bg-surface">
             <table className="w-full min-w-[820px] border-collapse text-left text-xs">
-              <thead className="border-b border-rule bg-sunk/70 text-[11px] uppercase tracking-wider text-ink-secondary">
+              <thead className="border-b border-rule bg-paper-deep/70 text-xs font-medium text-ink-secondary">
                 <tr>{headers.map((h) => <th key={h} className="px-3 py-2.5">{h}</th>)}</tr>
               </thead>
               <tbody className="divide-y divide-rule/70">
@@ -335,7 +335,7 @@ export function JsonViewerClient() {
             onClick={() => setParsed(flattenGstJson(SAMPLE_GSTR_JSON as unknown as Record<string, unknown>))}
             className="inline-flex items-center gap-1.5 rounded-lg border border-rule bg-surface px-3.5 py-2 text-xs text-ink hover:border-brass"
           >
-            <Sparkles className="h-3.5 w-3.5 text-brass" /> Inspect sample GSTR-1 JSON
+            Inspect sample GSTR-1 JSON
           </button>
         </div>
       )}

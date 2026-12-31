@@ -76,7 +76,7 @@ export function CsvNormalizerClient() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap gap-4 rounded-xl border border-rule bg-surface p-4 text-xs">
-        <label className="flex items-center gap-2"><input type="checkbox" checked={normalizeDates} onChange={(e) => setNormalizeDates(e.target.checked)} className="h-4 w-4 accent-ink" /> Normalize date columns → ISO YYYY-MM-DD</label>
+        <label className="flex items-center gap-2"><input type="checkbox" checked={normalizeDates} onChange={(e) => setNormalizeDates(e.target.checked)} className="h-4 w-4 accent-ink" /> Normalize date columns to ISO YYYY-MM-DD</label>
         <label className="flex items-center gap-2"><input type="checkbox" checked={normalizeMoney} onChange={(e) => setNormalizeMoney(e.target.checked)} className="h-4 w-4 accent-ink" /> Clean Indian comma numbers &amp; ₹ symbols</label>
         <label className="flex items-center gap-2"><input type="checkbox" checked={dedupe} onChange={(e) => setDedupe(e.target.checked)} className="h-4 w-4 accent-ink" /> Remove exact duplicate rows</label>
       </div>
@@ -95,8 +95,8 @@ export function CsvNormalizerClient() {
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rule bg-surface p-3.5 text-xs">
             <span>
-              <strong>{fileName}</strong> · Header detected on row <span className="font-mono-data">{cleaned.headerRow}</span> ·{' '}
-              <span className="font-mono-data">{cleaned.rows.length}</span> clean rows ·{' '}
+              <strong>{fileName}</strong>, header row <span className="font-mono-data">{cleaned.headerRow}</span>,{' '}
+              <span className="font-mono-data">{cleaned.rows.length}</span> clean rows,{' '}
               <span className="font-mono-data text-warn">{cleaned.duplicatesRemoved}</span> duplicate(s) removed
             </span>
             <div className="flex gap-2">
@@ -107,7 +107,7 @@ export function CsvNormalizerClient() {
 
           <div className="overflow-x-auto rounded-xl border border-rule bg-surface">
             <table className="w-full border-collapse text-left text-xs">
-              <thead className="border-b border-rule bg-sunk/70 text-[11px] uppercase text-ink-secondary">
+              <thead className="border-b border-rule bg-paper-deep/70 text-xs font-medium text-ink-secondary">
                 <tr>{cleaned.headers.map((h) => <th key={h} className="px-3 py-2.5">{h}</th>)}</tr>
               </thead>
               <tbody className="divide-y divide-rule/70">

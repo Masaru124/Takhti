@@ -189,24 +189,24 @@ export function ItcAgingClient() {
 
       {results && stats && (
         <section className="space-y-4">
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="rounded-xl border border-rule bg-surface p-3.5">
+          <div className="grid grid-cols-2 divide-x divide-y divide-rule overflow-hidden rounded-lg border border-rule-strong bg-surface sm:grid-cols-4 sm:divide-y-0">
+            <div className="p-3.5">
               <div className="text-[11px] text-ink-secondary">Bills Checked ({fileName})</div>
               <div className="mt-1 font-mono-data text-xl font-semibold">{results.length}</div>
             </div>
-            <div className="rounded-xl border border-rule bg-surface p-3.5">
+            <div className="p-3.5">
               <div className="text-[11px] text-vermilion">180d ITC Reversal Due</div>
               <div className="mt-1 font-mono-data text-xl font-semibold text-vermilion">
                 {stats.itcOverdueCount}
               </div>
             </div>
-            <div className="rounded-xl border border-rule bg-surface p-3.5">
+            <div className="p-3.5">
               <div className="text-[11px] text-warn">ITC at Risk (≥150d)</div>
               <div className="mt-1 font-mono-data text-base font-semibold text-warn">
                 {formatInr(stats.itcRiskPaisa)}
               </div>
             </div>
-            <div className="rounded-xl border border-rule bg-surface p-3.5">
+            <div className="p-3.5">
               <div className="text-[11px] text-vermilion">43B(h) Overdue ({stats.msmeOverdueCount})</div>
               <div className="mt-1 font-mono-data text-base font-semibold text-vermilion">
                 {formatInr(stats.disallowRiskPaisa)}
@@ -237,7 +237,7 @@ export function ItcAgingClient() {
 
           <div className="overflow-x-auto rounded-xl border border-rule bg-surface">
             <table className="w-full min-w-[820px] border-collapse text-left text-xs">
-              <thead className="border-b border-rule bg-sunk/70 text-[11px] uppercase tracking-wider text-ink-secondary">
+              <thead className="border-b border-rule bg-paper-deep/70 text-xs font-medium text-ink-secondary">
                 <tr>
                   <th className="px-3 py-2.5">Supplier / Inv #</th>
                   <th className="px-3 py-2.5">Udyam</th>
@@ -254,7 +254,7 @@ export function ItcAgingClient() {
                     <td className="px-3 py-2.5">
                       <div className="font-medium text-ink">{r.record.supplierName}</div>
                       <div className="font-mono-data text-[10px] text-ink-muted">
-                        {r.record.invoiceNumber} · {r.record.invoiceDate ?? 'no date'}
+                        {r.record.invoiceNumber} ({r.record.invoiceDate ?? 'no date'})
                       </div>
                     </td>
                     <td className="px-3 py-2.5 font-mono-data text-[11px]">{r.record.udyamClass}</td>

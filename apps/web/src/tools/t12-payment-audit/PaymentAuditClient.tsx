@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Download, AlertTriangle, CheckCircle2, XCircle, Sparkles } from 'lucide-react';
+import { Download, AlertTriangle, CheckCircle2, XCircle } from 'lucide-react';
 import {
   PAID_INVOICE_COLUMN_SPECS,
   auditPaidInvoicesAgainstBank,
@@ -169,7 +169,7 @@ export function PaymentAuditClient() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-ink-secondary">
+          <div className="flex items-center justify-between text-xs font-medium text-ink-secondary">
             <span>1. Invoices Marked Paid</span>
             {invLabel && <span className="font-mono-data text-[11px] text-ok">{invLabel} ({invoices?.length})</span>}
           </div>
@@ -184,11 +184,11 @@ export function PaymentAuditClient() {
         </div>
 
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-ink-secondary">
+          <div className="flex items-center justify-between text-xs font-medium text-ink-secondary">
             <span>2. Bank Statement (CSV/XLSX)</span>
             {bankLabel && (
               <span className="font-mono-data text-[11px] text-ok">
-                {bankHint} · {txns?.length} rows
+                {bankHint} ({txns?.length} rows)
               </span>
             )}
           </div>
@@ -212,7 +212,6 @@ export function PaymentAuditClient() {
             onClick={loadSample}
             className="inline-flex items-center gap-1.5 rounded-lg border border-rule bg-surface px-4 py-2 text-xs font-medium hover:border-brass"
           >
-            <Sparkles className="h-3.5 w-3.5 text-brass" />
             Run demo payment audit (catches bounce + TDS + missing ₹3.8L)
           </button>
         </div>
@@ -220,12 +219,12 @@ export function PaymentAuditClient() {
 
       {audit && (
         <section className="space-y-4">
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-            <div className="rounded-xl border border-rule bg-surface p-3"><div className="text-[11px] text-ok">Confirmed</div><div className="mt-1 font-mono-data text-lg font-semibold text-ok">{audit.summary.confirmedCount}</div></div>
-            <div className="rounded-xl border border-rule bg-surface p-3"><div className="text-[11px] text-warn">TDS Adjusted</div><div className="mt-1 font-mono-data text-lg font-semibold text-warn">{audit.summary.tdsAdjustedCount}</div></div>
-            <div className="rounded-xl border border-rule bg-surface p-3"><div className="text-[11px] text-vermilion">Reversal / Bounce</div><div className="mt-1 font-mono-data text-lg font-semibold text-vermilion">{audit.summary.reversalCount}</div></div>
-            <div className="rounded-xl border border-rule bg-surface p-3"><div className="text-[11px] text-vermilion">No Credit Found</div><div className="mt-1 font-mono-data text-lg font-semibold text-vermilion">{audit.summary.missingCreditCount}</div></div>
-            <div className="rounded-xl border border-rule bg-surface p-3"><div className="text-[11px] text-vermilion">Unverified ₹</div><div className="mt-1 font-mono-data text-sm font-semibold text-vermilion">{formatInr(audit.summary.unverifiedAmountPaisa)}</div></div>
+          <div className="grid grid-cols-2 divide-x divide-y divide-rule overflow-hidden rounded-lg border border-rule-strong bg-surface sm:grid-cols-5 sm:divide-y-0">
+            <div className="p-3.5"><div className="text-[11px] text-ok">Confirmed</div><div className="mt-1 font-mono-data text-lg font-semibold text-ok">{audit.summary.confirmedCount}</div></div>
+            <div className="p-3.5"><div className="text-[11px] text-warn">TDS Adjusted</div><div className="mt-1 font-mono-data text-lg font-semibold text-warn">{audit.summary.tdsAdjustedCount}</div></div>
+            <div className="p-3.5"><div className="text-[11px] text-vermilion">Reversal / Bounce</div><div className="mt-1 font-mono-data text-lg font-semibold text-vermilion">{audit.summary.reversalCount}</div></div>
+            <div className="p-3.5"><div className="text-[11px] text-vermilion">No Credit Found</div><div className="mt-1 font-mono-data text-lg font-semibold text-vermilion">{audit.summary.missingCreditCount}</div></div>
+            <div className="p-3.5"><div className="text-[11px] text-vermilion">Unverified ₹</div><div className="mt-1 font-mono-data text-sm font-semibold text-vermilion">{formatInr(audit.summary.unverifiedAmountPaisa)}</div></div>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -242,7 +241,7 @@ export function PaymentAuditClient() {
 
           <div className="overflow-x-auto rounded-xl border border-rule bg-surface">
             <table className="w-full min-w-[860px] border-collapse text-left text-xs">
-              <thead className="border-b border-rule bg-sunk/70 text-[11px] uppercase text-ink-secondary">
+              <thead className="border-b border-rule bg-paper-deep/70 text-xs font-medium text-ink-secondary">
                 <tr>
                   <th className="px-3 py-2.5">Status</th>
                   <th className="px-3 py-2.5">Invoice / Customer</th>
