@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #faf8f4;
+  --color-surface: #ffffff;
+  --color-sunk: #f1ede5;
+  --color-ink: #14191f;
+  --color-ink-secondary: #4e5660;
+  --color-ink-muted: #6e7681;
+  --color-rule: #ded8cc;
+  --color-brass: #a67c1e;
+  --color-brass-text: #7e5c10;
+  --color-vermilion: #b83a28;
+  --color-ok: #1f6e4a;
+  --color-warn: #9a5b0e;
+  --color-info: #245b7a;
+}
+
+:root {
+  color-scheme: light;
+  --bg-paper: #faf8f4;
+  --bg-surface: #ffffff;
+  --bg-sunk: #f1ede5;
+  --ink-primary: #14191f;
+  --ink-secondary: #4e5660;
+  --ink-muted: #6e7681;
+  --border-rule: #ded8cc;
+  --accent-brass: #a67c1e;
+  --accent-brass-text: #7e5c10;
+  --accent-vermilion: #b83a28;
+  --status-ok: #1f6e4a;
+  --status-warn: #9a5b0e;
+  --status-info: #245b7a;
+}
+
+html,
+body {
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-data {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-brass);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

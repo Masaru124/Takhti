@@ -1,0 +1,17 @@
+{
+  "name": "Takhti — Local GST & MSME Toolkit",
+  "short_name": "Takhti",
+  "description": "Zero-upload, browser-local, open-source toolkit for Indian GST, invoice pre-flight, and MSME paperwork.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF8F4",
+  "theme_color": "#14191F",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

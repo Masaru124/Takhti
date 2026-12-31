@@ -1,0 +1,55 @@
+# Dependencies (keep vendor/xlsx-0.20.3.tgz committed for npm ci & CI!)
+node_modules/
+!vendor/xlsx-0.20.3.tgz
+
+# Build outputs & caches
+.next/
+out/
+dist/
+build/
+coverage/
+.vitest/
+.turbo/
+.cache/
+*.tsbuildinfo
+apps/web/next-env.d.ts
+
+# Python / Playwright E2E artifacts
+__pycache__/
+*.py[cod]
+test-results/
+playwright-report/
+blob-report/
+
+# Cloudflare / local deployment state
+.wrangler/
+.dev.vars
+
+# Environment variables & secrets
+.env*
+!.env.example
+*.pem
+*.key
+
+# Private / un-anonymized local test files (never commit real GST/bank exports!)
+private-fixtures/
+*.local.csv
+*.local.xlsx
+*.local.xls
+*.local.json
+*.local.pdf
+
+# Personal editor, OS & local logs
+*.log
+npm-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# Local installed agent skills (keep root AGENTS.md committed)
+.agents/
+skills-lock.json

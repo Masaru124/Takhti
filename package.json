@@ -1,0 +1,20 @@
+{
+  "name": "takhti-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm --workspace=@takhti/web run dev",
+    "build": "npm --workspace=@takhti/core run build && npm --workspace=@takhti/web run build",
+    "test": "npm --workspace=@takhti/core run test",
+    "typecheck": "npm --workspace=@takhti/core run typecheck && npm --workspace=@takhti/web run typecheck",
+    "check:deps": "node scripts/check-banned-deps.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

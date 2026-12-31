@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run check:deps
+      - run: npm --workspace=@takhti/core run build
+      - run: npm --workspace=@takhti/core run test
+      - run: npm --workspace=@takhti/web run build
+      - run: npm run typecheck
+      - name: Install Python Playwright + Chromium
+        run: |
+          pip install playwright
+          python -m playwright install chromium --with-deps
+      - name: Run full Playwright E2E (CSP + Offline + All 11 Tools)
+        run: python apps/web/e2e/verify_all.py
