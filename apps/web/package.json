@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/build-csp-and-sw.mjs",
+    "build": "npm --prefix ../.. --workspace=@takhti/core run build && next build && node scripts/build-csp-and-sw.mjs",
     "typecheck": "tsc --noEmit",
     "start": "npx serve out"
   },
